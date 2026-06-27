@@ -9,17 +9,22 @@ import asyncio
 import aiohttp
 import hashlib
 import json
+import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command
 from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 
-TOKEN = "8938951920:AAEIdt6etoFL0kZyAN9DMQMl9RuekOWcRHk"
-CHAT_ID = "8527570193"
+TOKEN = os.getenv("TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
 WP_DOMAIN = "nu4k.wordpress.com"
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 last_hash = None
+
+if not TOKEN or not CHAT_ID:
+    print("❌ Не знайдено TOKEN або CHAT_ID в Environment Variables!")
+    exit(1)
 
 def main_menu():
     keyboard = InlineKeyboardMarkup(inline_keyboard=[
